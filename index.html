@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#161817">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tableau">
+<title>Tableau de poche</title>
+<link rel="manifest" href="manifeste.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="couche" id="accueil" hidden><div class="corps">
+  <img src="icones/icone-192.png" width="72" height="72" alt="">
+  <h1>Tableau de poche</h1>
+  <div id="a-installer" hidden>
+    <p>Installez d'abord l'application sur l'iPhone :</p>
+    <ol><li>Touchez <strong>Partager</strong> dans Safari (le carré avec une flèche vers le haut). S'il n'est pas visible, touchez d'abord <strong>•••</strong>.</li><li>Choisissez <strong>Sur l'écran d'accueil</strong>, puis <strong>Ajouter</strong>.</li><li>Ouvrez <strong>Tableau</strong> depuis l'écran d'accueil.</li></ol>
+    <button class="bouton" id="ici">Continuer ici sans installer</button>
+  </div>
+  <div id="a-choisir">
+    <p>Choisissez votre fichier <strong>Tableau de poche.html</strong>. Il reste dans ce téléphone : rien n'est envoyé.</p>
+    <label class="bouton plein">Choisir le fichier<input type="file" accept=".html,text/html"></label>
+    <p class="etat" role="status"></p>
+    <details><summary>Où le trouver ?</summary><p>Dans la fenêtre qui s'ouvre : <strong>Choisir un fichier</strong>, puis <strong>Parcourir</strong>, <strong>Google Drive</strong>, dossier <strong>Tableau de poche</strong>.</p><p>Google Drive n'apparaît pas ? Installez l'application Google Drive et ouvrez-la une fois. Puis, dans <strong>Parcourir</strong>, touchez <strong>•••</strong>, <strong>Modifier</strong>, et activez <strong>Google Drive</strong>.</p></details>
+  </div>
+</div></div>
+<div class="couche" id="c-reglages" hidden><header><button class="rond retour" aria-label="Retour"></button><h1>Réglages</h1></header><div class="corps">
+  <h2>Votre tableau</h2>
+  <p>État au <strong id="date"></strong>.</p>
+  <p>Un fichier plus récent est sur Google Drive ? Choisissez-le : il remplace celui-ci.</p>
+  <label class="bouton plein">Mettre à jour<input type="file" accept=".html,text/html"></label>
+  <p class="etat" role="status"></p>
+  <h2>Affichage</h2>
+  <div class="rang"><span>Thème sombre ou clair</span><button class="rond" id="b-theme" aria-label="Changer de thème"></button></div>
+  <h2>Données</h2>
+  <p>Le tableau est gardé dans ce téléphone seulement.</p>
+  <button class="bouton rate" id="b-effacer">Effacer le tableau de ce téléphone</button>
+</div></div>
+<div id="appli" hidden>
+  <header>
+    <span class="point"></span><div id="fil"></div>
+    <button class="rond" id="b-chercher" aria-label="Chercher"></button>
+    <button class="rond" id="b-reglages" aria-label="Réglages et mise à jour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+  </header>
+  <main>
+    <section id="p-cerveau"><canvas id="plan" aria-label="Plan du second cerveau, à zoomer"></canvas><button id="lire" hidden></button></section>
+    <section id="p-projets" hidden></section>
+    <section id="p-faire" hidden></section>
+    <section id="p-cartes" hidden></section>
+  </main>
+  <nav></nav>
+</div>
+<div class="couche" id="c-carte" hidden><header><button class="rond retour" aria-label="Retour"></button><h1></h1><button class="rond" id="b-zones" aria-label="Aller à une zone de la carte"></button><button class="rond" id="b-tout" aria-label="Voir toute la carte"></button></header><div id="toile"><div class="dessin"></div><div id="noms"></div></div><div id="zones" hidden></div></div>
+<div class="couche" id="c-feuille" hidden><header><button class="rond retour" aria-label="Retour"></button><h1></h1></header><div class="corps"></div></div>
+<div class="couche" id="c-chercher" hidden><header><button class="rond retour" aria-label="Retour"></button><input id="q" type="search" placeholder="Chercher partout" autocomplete="off" enterkeyhint="search"></header><div class="corps" id="trouve"></div></div>
+<div id="mot" role="status" hidden></div>
+<script type="application/json" id="donnees"></script>
+<script src="demarrage.js"></script>
+</body>
+</html>
