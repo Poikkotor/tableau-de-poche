@@ -66,5 +66,9 @@
     $("#accueil").hidden = false;
     if (iphone && !installee) { $("#a-installer").hidden = false; $("#a-choisir").hidden = true; $("#ici").onclick = () => { $("#a-installer").hidden = true; $("#a-choisir").hidden = false; }; }
   });
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    // Une nouvelle version de l'application arrive pendant l'accueil : on la montre tout de suite.
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => { if (!$("#accueil").hidden) location.reload(); });
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 })();
